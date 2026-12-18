@@ -1,0 +1,22 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+
+# Local dependencies and install artifacts
+node_modules/
+.pnpm-store/
+skills-lock.json
+.agents/
+.claude/
+.cursor/
+
+# Local build and test output
+build/
+dist/
+out/
+*.log
+__pycache__/
+.pytest_cache/

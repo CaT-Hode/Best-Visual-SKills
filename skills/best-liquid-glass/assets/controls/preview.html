@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>液态玻璃 · 交互控件</title>
+  <link rel="stylesheet" href="controls.css" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    html {
+      color-scheme: light;
+      background: #e2eae5;
+      color: #172f31;
+      font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+    }
+    html[data-theme='dark'] {
+      color-scheme: dark;
+      background: #17282e;
+      color: #e0ebe6;
+    }
+    body {
+      margin: 0;
+    }
+    main {
+      width: min(1080px, 94vw);
+      margin: 36px auto 54px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    h1 {
+      font:
+        500 34px/1.1 Georgia,
+        'Songti SC',
+        serif;
+      letter-spacing: -0.03em;
+      margin: 0;
+    }
+    h2 {
+      font-size: 16px;
+      margin: 0 0 17px;
+    }
+    header div,
+    .row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    header label {
+      font-size: 13px;
+    }
+    header select {
+      font: inherit;
+    }
+    .examples {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin: 25px 0 18px;
+    }
+    section {
+      padding: 22px;
+      border-radius: 18px;
+      border: 1px solid light-dark(#bfcdc6, #556767);
+      background: light-dark(#f3f6f0, #263a3e);
+    }
+    .bar-scene {
+      position: relative;
+      min-height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      background:
+        repeating-linear-gradient(
+          108deg,
+          transparent 0 9px,
+          light-dark(#30595542, #ccd9c13d) 9px 12px,
+          transparent 12px 24px
+        ),
+        linear-gradient(105deg, light-dark(#e2c8a2, #594637), light-dark(#8fc6c0, #345557));
+    }
+    output {
+      display: block;
+      min-height: 1.4em;
+      margin: 14px 0 0;
+      color: light-dark(#395756, #c1d6d2);
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+    .excerpt {
+      max-width: 68ch;
+      margin: 14px 0 0;
+      line-height: 1.65;
+    }
+    .help {
+      margin: 10px 0 0;
+      font-size: 13px;
+    }
+    .demo-icon {
+      font-size: 19px;
+      line-height: 1;
+    }
+  </style>
+  <main>
+    <header>
+      <h1>液态玻璃控件</h1>
+      <div>
+        <label
+          >主题
+          <select id="theme">
+            <option value="light">浅色</option>
+            <option value="dark">深色</option>
+          </select></label
+        >
+        <label
+          >动效
+          <select id="motion">
+            <option value="standard">标准</option>
+            <option value="reduced">减少</option>
+          </select></label
+        >
+      </div>
+    </header>
+    <div class="examples">
+      <section>
+        <h2>操作按钮</h2>
+        <div class="row">
+          <button type="button" class="lg-button" id="save">保存</button>
+          <button type="button" class="lg-button" id="pin" aria-pressed="false">固定</button>
+          <button type="button" class="lg-button" data-lg-icon aria-label="添加书签" id="bookmark">
+            <span class="demo-icon" aria-hidden="true">☆</span>
+          </button>
+          <button type="button" class="lg-button" disabled>只读</button>
+        </div>
+        <output id="actions" aria-live="polite"></output>
+      </section>
+      <section>
+        <h2>二态开关和滑杆</h2>
+        <div class="row">
+          <label class="lg-switch"
+            >自动保存<input id="autosave" type="checkbox" role="switch" checked
+          /></label>
+          <label class="lg-range"
+            ><input id="strength" aria-label="光照强度" type="range" min="0" max="100" value="40" step="5"
+          /></label>
+        </div>
+        <output id="settings"></output>
+      </section>
+      <section>
+        <h2>分段选择</h2>
+        <div class="lg-segments" role="radiogroup" aria-label="阅读视图">
+          <label><input type="radio" name="view" value="read" checked />阅读</label>
+          <label><input type="radio" name="view" value="source" />Markdown 源码</label>
+          <label><input type="radio" name="view" value="split" />分栏</label>
+          <label><input type="radio" name="view" value="locked" disabled />锁定</label>
+        </div>
+        <output id="mode"></output>
+      </section>
+      <section>
+        <h2>常驻悬浮条</h2>
+        <div class="bar-scene">
+          <div class="lg-bar" role="toolbar" aria-label="文字格式" id="static-bar">
+            <button type="button" class="lg-button" data-lg-icon aria-label="粗体" aria-pressed="false">
+              <b>B</b>
+            </button>
+            <button type="button" class="lg-button" data-lg-icon aria-label="斜体" aria-pressed="false">
+              <i>I</i>
+            </button>
+            <button type="button" class="lg-button" data-lg-icon aria-label="下划线" aria-pressed="false">
+              <u>U</u>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <section>
+      <h2>锚点与选区悬浮条</h2>
+      <button type="button" class="lg-button" id="anchor">段落工具</button>
+      <p class="help">悬停或聚焦打开，用 ↓ 进入，Esc 收起。也可以选中下方文字。</p>
+      <p class="excerpt" id="excerpt">
+        雨停以后，溪流重新显出河床上的细纹。选中这段文字，工具条会跟随选区，并在靠近窗口边缘时换到另一侧。
+      </p>
+      <output id="result" aria-live="polite"></output>
+    </section>
+  </main>
+  <div class="lg-float" id="hover-bar" hidden>
+    <div class="lg-bar" role="toolbar" aria-label="段落操作" data-lg-soft>
+      <button type="button" class="lg-button">标记段落</button
+      ><button type="button" class="lg-button">字数</button>
+    </div>
+  </div>
+  <div class="lg-float" id="selection-bar" hidden>
+    <div class="lg-bar" role="toolbar" aria-label="选区操作" data-lg-soft>
+      <button type="button" class="lg-button">引用选区</button>
+    </div>
+  </div>
+  <script src="controls.js"></script>
+  <script>
+    const byId = (id) => document.getElementById(id);
+    const ui = LiquidGlassControls.mount();
+    const hover = LiquidGlassControls.floatingBar(byId('hover-bar'), { trigger: byId('anchor') });
+    const selection = LiquidGlassControls.floatingBar(byId('selection-bar'));
+    const root = document.documentElement;
+    byId('theme').onchange = (e) => (root.dataset.theme = e.target.value);
+    byId('motion').onchange = (e) => (root.dataset.motion = e.target.value);
+    let count = 0;
+    byId('save').onclick = () => (byId('actions').textContent = '保存 ' + ++count + ' 次');
+    byId('bookmark').onclick = () => (byId('actions').textContent = '已添加书签');
+    for (const button of document.querySelectorAll('button[aria-pressed]'))
+      button.onclick = () =>
+        button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true'));
+    function settings() {
+      byId('settings').textContent =
+        (byId('autosave').checked ? '自动保存已开启' : '自动保存已关闭') +
+        ' · 光照 ' +
+        byId('strength').value +
+        '%';
+    }
+    byId('autosave').onchange = settings;
+    byId('strength').oninput = settings;
+    settings();
+    function mode() {
+      byId('mode').textContent =
+        '当前视图 · ' + document.querySelector('[name=view]:checked').parentElement.textContent.trim();
+    }
+    document.querySelector('.lg-segments').onchange = mode;
+    mode();
+    byId('hover-bar').onclick = (e) => {
+      const b = e.target.closest('button');
+      if (b)
+        byId('result').textContent =
+          b.textContent === '字数' ? byId('excerpt').textContent.length + ' 字' : '已标记本段';
+    };
+    let selected = '';
+    document.addEventListener('selectionchange', () => {
+      const s = getSelection();
+      if (
+        s.rangeCount &&
+        !s.isCollapsed &&
+        byId('excerpt').contains(s.getRangeAt(0).commonAncestorContainer)
+      ) {
+        selected = s.toString();
+        hover.hide();
+        selection.show(s.getRangeAt(0).cloneRange());
+      } else if (!byId('selection-bar').contains(document.activeElement)) selection.hide();
+    });
+    byId('selection-bar').onmousedown = (e) => e.preventDefault();
+    byId('selection-bar').onclick = () => {
+      byId('result').textContent = '「' + selected + '」';
+      selection.hide();
+    };
+    addEventListener(
+      'pagehide',
+      (e) => {
+        if (!e.persisted) {
+          selection.destroy();
+          hover.destroy();
+          ui.destroy();
+        }
+      },
+      { once: true }
+    );
+  </script>
+</html>

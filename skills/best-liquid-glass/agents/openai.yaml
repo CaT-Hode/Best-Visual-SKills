@@ -1,0 +1,4 @@
+interface:
+  display_name: "best-liquid-glass"
+  short_description: "完整 Liquid Glass UI 折射控件、菜单、弹层、搜索、对话框、通知、整页转场，以及桌面采样和水球转场"
+  default_prompt: "使用 $best-liquid-glass 接入或复用完整 Liquid Glass UI kit；优先复制 upstream-liquid-glass 中的精确组件、示例和布局规则，不重写 shader/engine，并按需复用桌面采样与水球转场扩展。"

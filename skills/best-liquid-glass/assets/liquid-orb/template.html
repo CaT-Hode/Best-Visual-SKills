@@ -1,0 +1,61 @@
+<!doctype html>
+<!-- Independent interactive effect study inspired by https://deepmind.google/models/genie/ .
+     Video imagery credited to Google DeepMind; two original Genie hero clips are embedded
+     so this study can run offline. The rendering and motion code are implemented for this demo. -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Genie · 水球交互实验</title>
+<style>
+*{box-sizing:border-box}html{background:#080a10;scrollbar-width:thin;scrollbar-color:#60616b #12121a}body{margin:0;color:#fff;font-family:Arial,"Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit}button:focus-visible,a:focus-visible{outline:2px solid #bde9ff;outline-offset:6px}.scroll-track{height:260vh;position:relative}.stage{position:sticky;top:0;width:100%;height:100vh;overflow:hidden;background:#090b10;isolation:isolate}canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}.header{position:absolute;top:0;left:0;width:100%;padding:34px 4.4%;display:flex;align-items:center;justify-content:space-between;z-index:2;transition:opacity .3s}.wordmark{font-size:17px;letter-spacing:-.35px;display:flex;align-items:center;gap:15px}.wordmark span{font-size:10px;letter-spacing:2px;color:#a7adb9;border-left:1px solid #6b6e7755;padding-left:15px}.toolbar{display:flex;align-items:center;gap:10px}.tool{background:#0b101a19;border:1px solid #d5e1ed35;border-radius:30px;color:#eee;font-size:12px;padding:10px 16px;cursor:pointer;text-decoration:none;transition:background .2s,border-color .2s}.tool:hover{background:#ffffff1a;border-color:#fff8}.center{position:absolute;left:0;top:50%;width:100%;transform:translateY(-50%);text-align:center;pointer-events:none;z-index:1;will-change:transform}h1{font-weight:400;font-size:clamp(68px,5.2vw,112px);letter-spacing:-5.5px;margin:0;line-height:1.12;text-shadow:0 2px 36px #0001}.reveal{opacity:0;position:absolute;top:calc(100% + 28px);left:0;width:100%;transform:translateY(16px);will-change:opacity,transform}.reveal p{font-size:clamp(18px,1.6vw,30px);letter-spacing:-.6px;margin:0 0 36px;text-shadow:0 2px 18px #0007}.return{background:#f8f9fc;color:#14161e;border:0;border-radius:40px;padding:16px 25px;font-size:14px;cursor:pointer;pointer-events:auto;transition:transform .2s}.return:hover{transform:translateY(-2px)}.footer{position:absolute;bottom:30px;left:4.4%;right:4.4%;display:flex;justify-content:space-between;align-items:end;z-index:2;pointer-events:none}.hint{font-size:11px;color:#c1c3cddd;line-height:1.9;letter-spacing:1px}.hint strong{font-weight:400;color:#fff}.scroll-cue{text-align:center;color:#dddfe6;font-size:11px;letter-spacing:1px;position:absolute;bottom:36px;left:50%;transform:translateX(-50%);pointer-events:none}.scroll-cue svg{display:block;margin:0 auto 11px;animation:scroll 2s ease-in-out infinite}.index{font-size:11px;color:#c8cbd2;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:12px;letter-spacing:1px}.line{height:1px;background:#ffffff35;width:80px}.line i{display:block;width:0;height:100%;background:#fff}.loading{position:absolute;bottom:80px;left:50%;transform:translateX(-50%);font-size:12px;color:#d4d8e6;transition:opacity .4s;pointer-events:none}.error{display:none;position:absolute;inset:0;padding:12vh 12vw;background:#11131d;z-index:10;line-height:1.8}.error h2{font-weight:400}.error pre{white-space:pre-wrap;color:#e0bdc0;font-size:12px}.media{display:none}.stage[data-loaded="true"] .loading{opacity:0}#diagnostics{display:none}body.debug #diagnostics{display:block;position:fixed;top:85px;left:4.4%;z-index:4;font-size:11px;white-space:pre;color:#e6ecf8;background:#080d18aa;padding:12px;pointer-events:none}@keyframes scroll{0%,100%{transform:translateY(-3px);opacity:.5}50%{transform:translateY(3px);opacity:1}}@media(prefers-reduced-motion:reduce){.scroll-cue svg{animation:none}*{scroll-behavior:auto!important}}
+.scroll-track{height:200vh}
+.effect-switch{display:flex;gap:4px;padding:4px;background:#0a101bcc;border:1px solid #d5e1ed35;border-radius:40px}.effect-option{border:0;border-radius:30px;background:transparent;color:#c5cad6;font:inherit;font-size:12px;padding:10px 19px;cursor:pointer;transition:background .2s,color .2s}.effect-option[aria-pressed=true]{background:#f3f6fc;color:#171d27}.effect-option:hover:not([aria-pressed=true]){background:#ffffff12;color:#fff}
+</style>
+</head>
+<body>
+<main class="scroll-track" id="track">
+ <section class="stage" id="stage" aria-label="水球交互效果，移动鼠标拨动水面，向下滚动展开画面">
+  <canvas id="glass" aria-label="实时折射水球"></canvas>
+  <header class="header">
+   <div class="wordmark">Genie <span>WATER STUDY</span></div>
+   <div class="effect-switch" role="group" aria-label="视觉效果">
+    <button class="effect-option" id="effectOrb" type="button" aria-pressed="true">01 折射水球</button>
+    <button class="effect-option" id="effectPortal" type="button" aria-pressed="false">02 水球转场</button>
+   </div>
+   <div class="toolbar">
+    <button class="tool" id="scene" type="button">切换场景</button>
+    <button class="tool" id="pause" type="button" aria-pressed="false">暂停画面</button>
+    <a class="tool" href="https://deepmind.google/models/genie/" target="_blank" rel="noopener noreferrer">参考原页 ↗</a>
+   </div>
+  </header>
+  <div class="center" id="title">
+   <h1 id="heading">Genie 4</h1>
+   <div class="reveal" id="reveal" inert>
+    <p id="subtitle">从一滴水，进入一个世界。</p>
+    <button class="return" id="return" type="button">收回水珠 ↑</button>
+   </div>
+  </div>
+  <div class="scroll-cue" id="cue">
+   <svg width="16" height="24" viewBox="0 0 16 24" fill="none" aria-hidden="true"><path d="M8 1v19m-5-5 5 5 5-5" stroke="currentColor" stroke-width="1.2"/></svg>
+   <span id="cueText">向下滚动，进入其中</span>
+  </div>
+  <footer class="footer">
+   <div class="hint"><strong id="mode">01 / 球面折射</strong><br>移动鼠标，拨动水面</div>
+   <div class="index"><span id="progress">000</span><span class="line"><i id="bar"></i></span><span>100</span></div>
+  </footer>
+  <div class="loading" id="loading" role="status">正在载入雨夜光影…</div>
+  <div class="error" id="error" role="alert"><h2>画面未能启动</h2><p>请使用开启硬件加速的 Edge 或 Chrome 浏览器打开。</p><pre id="errorDetail"></pre></div>
+ </section>
+</main>
+<output id="diagnostics" aria-live="off"></output>
+<div class="media" aria-hidden="true">
+ <video id="video0" muted loop playsinline preload="auto" src="__VIDEO_0__"></video>
+ <video id="video1" muted loop playsinline preload="auto" src="__VIDEO_1__"></video>
+</div>
+<script>
+__SCRIPT__
+</script>
+</body>
+</html>

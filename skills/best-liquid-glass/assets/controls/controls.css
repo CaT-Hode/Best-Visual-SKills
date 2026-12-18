@@ -1,0 +1,363 @@
+/* Public tokens inherit from the host. Set color-scheme on your app or subtree.
+   Content and focus always paint above the single, clipped optical background. */
+:where(:root) {
+  --lg-ink: light-dark(#192c36, #eef5f8);
+  --lg-muted: light-dark(#384d58, #d3e2e8);
+  --lg-accent: light-dark(#216b64, #8edcc8);
+  --lg-tint: light-dark(rgb(247 251 249 / 0.3), rgb(18 32 39 / 0.46));
+  --lg-solid: light-dark(#e9f1ef, #263940);
+  --lg-shadow: 0 4px 14px light-dark(rgb(26 51 51 / 0.15), rgb(0 0 0 / 0.26));
+  --lg-exit-ms: 110;
+}
+:where(.lg-button, .lg-bar, .lg-switch, .lg-segments, .lg-range, .lg-float) {
+  box-sizing: border-box;
+  color: var(--lg-ink);
+}
+.lg-button,
+.lg-bar,
+.lg-switch-knob,
+.lg-range-knob,
+.lg-segment-lens {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+}
+.lg-material {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+.lg-material * {
+  pointer-events: none;
+}
+.lg-material > svg {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.lg-sample {
+  position: absolute;
+  inset: 0;
+  backdrop-filter: var(--lg-filter, none);
+  -webkit-backdrop-filter: var(--lg-filter, none);
+}
+.lg-material::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--lg-overlay, var(--lg-tint));
+}
+[data-lg-optics='flat'] > .lg-material::after {
+  background: var(--lg-fallback, var(--lg-solid));
+}
+[data-lg-optics='pending'] > .lg-material::after {
+  background: var(--lg-pending, var(--lg-tint));
+}
+
+.lg-button {
+  display: inline-grid;
+  place-items: center;
+  min-height: 36px;
+  min-width: 36px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 99px;
+  background: transparent;
+  color: var(--lg-ink);
+  font: inherit;
+  font-weight: 550;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: var(--lg-shadow);
+  scale: var(--lg-press, 1);
+}
+.lg-button[data-lg-icon] {
+  width: 36px;
+  padding: 0;
+}
+.lg-button:hover:not(:disabled) {
+  --lg-overlay: color-mix(in srgb, var(--lg-solid) 50%, transparent);
+}
+.lg-button:active:not(:disabled) {
+  --lg-overlay: color-mix(in srgb, var(--lg-accent) 15%, var(--lg-tint));
+}
+.lg-button[aria-pressed='true'] {
+  --lg-overlay: color-mix(in srgb, var(--lg-accent) 24%, var(--lg-tint));
+  color: var(--lg-ink);
+}
+.lg-button:focus-visible,
+.lg-switch:has(input:focus-visible) .lg-track,
+.lg-range:has(input:focus-visible) .lg-range-track {
+  outline: 2px solid var(--lg-accent);
+  outline-offset: 3px;
+}
+.lg-button:disabled,
+.lg-segments label:has(input:disabled),
+.lg-switch:has(input:disabled),
+.lg-range:has(input:disabled) {
+  cursor: default;
+  color: var(--lg-muted);
+}
+.lg-button:disabled {
+  color: color-mix(in srgb, var(--lg-ink) 48%, var(--lg-solid));
+}
+.lg-switch:has(input:disabled) .lg-track,
+.lg-range:has(input:disabled) .lg-range-track {
+  filter: grayscale(1);
+}
+
+.lg-switch {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.lg-switch[data-lg-enhanced] > input,
+.lg-segments[data-lg-enhanced] > label > input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.lg-track {
+  position: relative;
+  width: 68px;
+  height: 28.475px;
+  flex: none;
+  border-radius: 99px;
+  touch-action: pan-y;
+  user-select: none;
+  background: color-mix(in srgb, #3bbf4eee var(--lg-mix, 0%), #94949f77);
+}
+.lg-switch-knob,
+.lg-range-knob {
+  display: block;
+  position: absolute;
+  border-radius: 99px;
+  pointer-events: none;
+  --lg-overlay: rgb(255 255 255 / var(--lg-milk, 1));
+  --lg-fallback: var(--lg-solid);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.15);
+}
+.lg-switch-knob {
+  width: 62.05px;
+  height: 39.1px;
+  left: -9.32875px;
+  top: 50%;
+  transform: translate(var(--lg-x, 0px), -50%) scale(var(--lg-zoom, 0.65));
+}
+
+.lg-segments {
+  display: inline-flex;
+  position: relative;
+  align-items: stretch;
+  vertical-align: middle;
+  max-width: 100%;
+  padding: 3px;
+  border: 0;
+  border-radius: 99px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: color-mix(in srgb, var(--lg-solid) 55%, transparent);
+  user-select: none;
+  touch-action: pan-y;
+}
+.lg-segments > label {
+  position: relative;
+  flex: 0 0 auto;
+  z-index: 1;
+  min-width: 56px;
+  padding: 6px 13px;
+  text-align: center;
+  white-space: nowrap;
+  border-radius: inherit;
+  color: var(--lg-muted);
+  cursor: pointer;
+  font: inherit;
+}
+.lg-segments:not([data-lg-enhanced]) > label:has(:checked) {
+  background: #23734b;
+}
+.lg-segments > label:has(:checked) {
+  color: #fff;
+  font-weight: 650;
+}
+.lg-segments > label:has(:focus-visible) {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+.lg-segments > label:has(:disabled) {
+  text-decoration: line-through;
+}
+.lg-segment-lens {
+  position: absolute;
+  z-index: 0;
+  top: 3px;
+  bottom: 3px;
+  left: 0;
+  border-radius: 99px;
+  transform-origin: left center;
+  pointer-events: none;
+  background: #23734b;
+  --lg-overlay: rgb(255 255 255 / 0.025);
+  --lg-pending: transparent;
+  --lg-fallback: transparent;
+}
+.lg-segment-lens > .lg-material {
+  scale: 1 var(--lg-raise, 1);
+}
+
+.lg-range {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 210px;
+  height: 44px;
+  vertical-align: middle;
+}
+.lg-range input {
+  width: 100%;
+}
+.lg-range[data-lg-enhanced] > input[type='range'] {
+  appearance: none;
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  margin: 0;
+  height: 100%;
+  background: transparent;
+  cursor: pointer;
+}
+.lg-range[data-lg-enhanced] > input[type='range']:focus-visible {
+  outline: none;
+}
+.lg-range[data-lg-enhanced] > input::-webkit-slider-runnable-track {
+  height: 100%;
+  background: transparent;
+}
+.lg-range[data-lg-enhanced] > input::-webkit-slider-thumb {
+  appearance: none;
+  width: 26px;
+  height: 100%;
+  border: 0;
+  background: transparent;
+}
+.lg-range[data-lg-enhanced] > input::-moz-range-thumb {
+  width: 26px;
+  height: 40px;
+  border: 0;
+  background: transparent;
+}
+.lg-range-track {
+  position: absolute;
+  left: 13px;
+  right: 13px;
+  top: calc(50% - 3px);
+  height: 6px;
+  border-radius: 8px;
+  pointer-events: none;
+  background: linear-gradient(to var(--lg-way, right), var(--lg-accent) var(--lg-fill, 0%), #84919a70 0);
+}
+.lg-range-knob {
+  position: absolute;
+  width: 44px;
+  height: 32px;
+  top: 50%;
+  left: calc(13px + (100% - 26px) * var(--lg-progress, 0));
+  transform: translate(-50%, -50%) scale(var(--lg-zoom, 0.6));
+}
+
+.lg-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 100%;
+  min-height: 42px;
+  padding: 3px 7px;
+  border-radius: 21px;
+  box-shadow: var(--lg-shadow);
+}
+.lg-bar .lg-button {
+  background: transparent;
+  box-shadow: none;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0 10px;
+}
+.lg-bar .lg-button[data-lg-icon] {
+  width: 32px;
+  padding: 0;
+}
+.lg-bar .lg-button:is(:hover, [aria-pressed='true']):not(:disabled) {
+  background: color-mix(in srgb, var(--lg-accent) 17%, transparent);
+}
+.lg-float {
+  position: fixed;
+  z-index: var(--lg-z, 40);
+  width: max-content;
+  max-width: calc(100vw - 16px);
+}
+.lg-float[hidden],
+.lg-segment-lens[hidden] {
+  display: none;
+}
+.lg-float[data-lg-occluded] {
+  visibility: hidden;
+}
+.lg-float > .lg-bar {
+  translate: 0 0;
+  transition: translate calc(var(--lg-exit-ms) * 1ms) cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.lg-float:is([data-lg-state='enter'], [data-lg-state='exit']) > .lg-bar {
+  translate: 0 3px;
+}
+.lg-float[data-lg-state='exit'] {
+  pointer-events: none;
+}
+
+:root:is([data-motion='off'], [data-motion='reduced']) .lg-float {
+  --lg-exit-ms: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lg-float {
+    --lg-exit-ms: 0;
+  }
+}
+@media (forced-colors: active) {
+  .lg-button,
+  .lg-bar,
+  .lg-track,
+  .lg-range-track,
+  .lg-switch-knob,
+  .lg-range-knob {
+    outline: 1px solid ButtonText;
+  }
+  .lg-segment-lens,
+  .lg-segments:not([data-lg-enhanced]) > label:has(:checked) {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+  .lg-segments > label:has(:checked) {
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+  .lg-switch:has(:checked) .lg-track {
+    background: Highlight;
+  }
+  .lg-button[aria-pressed='true'] {
+    outline: 2px solid Highlight;
+  }
+  .lg-switch-knob,
+  .lg-range-knob {
+    background: ButtonFace;
+  }
+}
